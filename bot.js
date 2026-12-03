@@ -6,8 +6,13 @@ const { exec } = require('child_process');
 
 const client = new Client({
   authStrategy: new LocalAuth(),
-  puppeteer: { headless: true, args: ['--no-sandbox'] }
+  puppeteer: {
+    headless: true,
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+    executablePath: process.env.CHROME_PATH || '/usr/bin/chromium'
+  }
 });
+
 
 client.on('qr', qr => {
   console.log('Escanea este QR con WhatsApp:');
